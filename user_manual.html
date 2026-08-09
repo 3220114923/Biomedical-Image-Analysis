@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BreastCAD-Pro Interactive Manual and Simulator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        #upper-half {
+            height: 50%;
+            overflow-y: auto;
+            border-bottom: 2px solid #ccc;
+            padding: 20px;
+            background-color: #f9f9f9;
+            line-height: 1.6;
+        }
+        #lower-half {
+            height: 50%;
+            overflow-y: auto;
+            padding: 10px;
+        }
+        .demo-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            margin-left: 10px;
+            cursor: pointer;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+        .demo-btn:hover {
+            background-color: #45a049;
+        }
+        /* Manual Styles */
+        html {
+            -webkit-print-color-adjust: exact;
+        }
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+        }
+        @media only screen {
+            body {
+                margin: 2em auto;
+                max-width: 85%;
+                color: rgb(55, 53, 47);
+            }
+        }
+        body {
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+        a, a.visited {
+            color: inherit;
+            text-decoration: underline;
+        }
+        .pdf-relative-link-path {
+            font-size: 80%;
+            color: #444;
+        }
+        h1, h2, h3 {
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+            font-weight: 600;
+            margin-bottom: 0;
+        }
+        h1 strong, h2 strong, h3 strong {
+            font-weight: 600;
+        }
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 0.75em;
+        }
+        h1 {
+            font-size: 1.875rem;
+            margin-top: 1.875rem;
+        }
+        h2 {
+            font-size: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        h3 {
+            font-size: 1.25rem;
+            margin-top: 1.25rem;
+        }
+        .source {
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            padding: 1.5em;
+            word-break: break-all;
+        }
+        .callout {
+            border-radius: 10px;
+            padding: 1rem;
+        }
+        figure {
+            margin: 1.25em 0;
+            page-break-inside: avoid;
+        }
+        figcaption {
+            opacity: 0.5;
+            font-size: 85%;
+            margin-top: 0.5em;
+        }
+        mark {
+            background-color: transparent;
+        }
+        .indented {
+            padding-left: 1.5em;
+        }
+        hr {
+            background: transparent;
+            display: block;
+            width: 100%;
+            height: 1px;
+            visibility: visible;
+            border: none;
+            border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+        }
+        img {
+            max-width: 100%;
+        }
+        @media only print {
+            img {
+                max-height: 100vh;
+                object-fit: contain;
+            }
+        }
+        @page {
+            margin: 1in;
+        }
+        .collection-content {
+            font-size: 0.875rem;
+        }
+        .collection-content td {
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .column-list {
+            display: flex;
+            justify-content: space-between;
+        }
+        .column {
+            padding: 0 1em;
+        }
+        .column:first-child {
+            padding-left: 0;
+        }
+        .column:last-child {
+            padding-right: 0;
+        }
+        .table_of_contents-item {
+            display: block;
+            font-size: 0.875rem;
+            line-height: 1.3;
+            padding: 0.125rem;
+        }
+        .table_of_contents-indent-1 {
+            margin-left: 1.5rem;
+        }
+        .table_of_contents-indent-2 {
+            margin-left: 3rem;
+        }
+        .table_of_contents-indent-3 {
+            margin-left: 4.5rem;
+        }
+        .table_of_contents-link {
+            text-decoration: none;
+            opacity: 0.7;
+            border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+        }
+        table, th, td {
+            border: 1px solid rgba(55, 53, 47, 0.09);
+            border-collapse: collapse;
+        }
+        table {
+            border-left: none;
+            border-right: none;
+        }
+        th, td {
+            font-weight: normal;
+            padding: 0.25em 0.5em;
+            line-height: 1.5;
+            min-height: 1.5em;
+            text-align: left;
+        }
+        th {
+            color: rgba(55, 53, 47, 0.6);
+        }
+        ol, ul {
+            margin: 0;
+            margin-block-start: 0.6em;
+            margin-block-end: 0.6em;
+        }
+        li > ol:first-child, li > ul:first-child {
+            margin-block-start: 0.6em;
+        }
+        ul > li {
+            list-style: disc;
+        }
+        ul.to-do-list {
+            padding-inline-start: 0;
+        }
+        ul.to-do-list > li {
+            list-style: none;
+        }
+        .to-do-children-checked {
+            text-decoration: line-through;
+            opacity: 0.375;
+        }
+        ul.toggle > li {
+            list-style: none;
+        }
+        ul {
+            padding-inline-start: 1.7em;
+        }
+        ul > li {
+            padding-left: 0.1em;
+        }
+        ol {
+            padding-inline-start: 1.6em;
+        }
+        ol > li {
+            padding-left: 0.2em;
+        }
+        .mono ol {
+            padding-inline-start: 2em;
+        }
+        .mono ol > li {
+            text-indent: -0.4em;
+        }
+        .toggle {
+            padding-inline-start: 0em;
+            list-style-type: none;
+        }
+        .toggle > li > details {
+            padding-left: 1.7em;
+        }
+        .toggle > li > details > summary {
+            margin-left: -1.1em;
+        }
+        .selected-value {
+            display: inline-block;
+            padding: 0 0.5em;
+            background: rgba(206, 205, 202, 0.5);
+            border-radius: 3px;
+            margin-right: 0.5em;
+            margin-top: 0.3em;
+            margin-bottom: 0.3em;
+            white-space: nowrap;
+        }
+        .collection-title {
+            display: inline-block;
+            margin-right: 1em;
+        }
+        .page-description {
+            margin-bottom: 2em;
+        }
+        .simple-table {
+            margin-top: 1em;
+            font-size: 0.875rem;
+            empty-cells: show;
+        }
+        .simple-table td {
+            height: 29px;
+            min-width: 120px;
+        }
+        .simple-table th {
+            height: 29px;
+            min-width: 120px;
+        }
+        .simple-table-header-color {
+            background: rgb(247, 246, 243);
+            color: black;
+        }
+        .simple-table-header {
+            font-weight: 500;
+        }
+        time {
+            opacity: 0.5;
+        }
+        .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 1.2em;
+            max-height: 1.2em;
+            text-decoration: none;
+            vertical-align: text-bottom;
+            margin-right: 0.5em;
+        }
+        img.icon {
+            border-radius: 3px;
+        }
+        .callout img.notion-static-icon {
+            width: 1em;
+            height: 1em;
+        }
+        .callout p {
+            margin: 0;
+        }
+        .callout h1, .callout h2, .callout h3 {
+            margin: 0 0 0.6rem;
+        }
+        .user-icon {
+            width: 1.5em;
+            height: 1.5em;
+            border-radius: 100%;
+            margin-right: 0.5rem;
+        }
+        .user-icon-inner {
+            font-size: 0.8em;
+        }
+        .text-icon {
+            border: 1px solid #000;
+            text-align: center;
+        }
+        .page-cover-image {
+            display: block;
+            object-fit: cover;
+            width: 100%;
+            max-height: 30vh;
+        }
+        .page-header-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .page-header-icon-with-cover {
+            margin-top: -0.72em;
+            margin-left: 0.07em;
+        }
+        .page-header-icon img {
+            border-radius: 3px;
+        }
+        .link-to-page {
+            margin: 1em 0;
+            padding: 0;
+            border: none;
+            font-weight: 500;
+        }
+        p > .user {
+            opacity: 0.5;
+        }
+        td > .user, td > time {
+            white-space: nowrap;
+        }
+        input[type="checkbox"] {
+            transform: scale(1.5);
+            margin-right: 0.6em;
+            vertical-align: middle;
+        }
+        p {
+            margin-top: 0.5em;
+            margin-bottom: 0.5em;
+        }
+        .image {
+            border: none;
+            margin: 1.5em 0;
+            padding: 0;
+            border-radius: 0;
+            text-align: center;
+        }
+        .code, code {
+            background: rgba(135, 131, 120, 0.15);
+            border-radius: 3px;
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+            font-size: 85%;
+            tab-size: 2;
+        }
+        code {
+            color: #eb5757;
+        }
+        .code {
+            padding: 1.5em 1em;
+        }
+        .code-wrap {
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .code > code {
+            background: none;
+            padding: 0;
+            font-size: 100%;
+            color: inherit;
+        }
+        blockquote {
+            font-size: 1em;
+            margin: 1em 0;
+            padding-left: 1em;
+            border-left: 3px solid rgb(55, 53, 47);
+        }
+        blockquote.quote-large {
+            font-size: 1.25em;
+        }
+        .bookmark {
+            text-decoration: none;
+            max-height: 8em;
+            padding: 0;
+            display: flex;
+            width: 100%;
+            align-items: stretch;
+        }
+        .bookmark-title {
+            font-size: 0.85em;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            height: 1.75em;
+            white-space: nowrap;
+        }
+        .bookmark-text {
+            display: flex;
+            flex-direction: column;
+        }
+        .bookmark-info {
+            flex: 4 1 180px;
+            padding: 12px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .bookmark-image {
+            width: 33%;
+            flex: 1 1 180px;
+            display: block;
+            position: relative;
+            object-fit: cover;
+            border-radius: 1px;
+        }
+        .bookmark-description {
+            color: rgba(55, 53, 47, 0.6);
+            font-size: 0.75em;
+            overflow: hidden;
+            max-height: 4.5em;
+            word-break: break-word;
+        }
+        .bookmark-href {
+            font-size: 0.75em;
+            margin-top: 0.25em;
+        }
+        .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+        .code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+        .serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+        .mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+        .pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+        .pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+        .pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+        .pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+        .pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+        .pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+        .pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+        .pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+        .pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+        .pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+        .pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+        .pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+        .pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+        .pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+        .pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+        .pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+        .highlight-default { color: rgba(44, 44, 43, 1); }
+        .highlight-gray { color: rgba(125, 122, 117, 1); fill: rgba(125, 122, 117, 1); }
+        .highlight-brown { color: rgba(159, 118, 90, 1); fill: rgba(159, 118, 90, 1); }
+        .highlight-orange { color: rgba(210, 123, 45, 1); fill: rgba(210, 123, 45, 1); }
+        .highlight-yellow { color: rgba(203, 148, 52, 1); fill: rgba(203, 148, 52, 1); }
+        .highlight-teal { color: rgba(80, 148, 110, 1); fill: rgba(80, 148, 110, 1); }
+        .highlight-blue { color: rgba(56, 125, 201, 1); fill: rgba(56, 125, 201, 1); }
+        .highlight-purple { color: rgba(154, 107, 180, 1); fill: rgba(154, 107, 180, 1); }
+        .highlight-pink { color: rgba(193, 76, 138, 1); fill: rgba(193, 76, 138, 1); }
+        .highlight-red { color: rgba(207, 81, 72, 1); fill: rgba(207, 81, 72, 1); }
+        .highlight-default_background { color: rgba(44, 44, 43, 1); }
+        .highlight-gray_background { background: rgba(42, 28, 0, 0.07); }
+        .highlight-brown_background { background: rgba(139, 46, 0, 0.086); }
+        .highlight-orange_background { background: rgba(224, 101, 1, 0.129); }
+        .highlight-yellow_background { background: rgba(211, 168, 0, 0.137); }
+        .highlight-teal_background { background: rgba(0, 100, 45, 0.09); }
+        .highlight-blue_background { background: rgba(0, 124, 215, 0.094); }
+        .highlight-purple_background { background: rgba(102, 0, 178, 0.078); }
+        .highlight-pink_background { background: rgba(197, 0, 93, 0.086); }
+        .highlight-red_background { background: rgba(223, 22, 0, 0.094); }
+        .block-color-default { color: inherit; fill: inherit; }
+        .block-color-gray { color: rgba(125, 122, 117, 1); fill: rgba(125, 122, 117, 1); }
+        .block-color-brown { color: rgba(159, 118, 90, 1); fill: rgba(159, 118, 90, 1); }
+        .block-color-orange { color: rgba(210, 123, 45, 1); fill: rgba(210, 123, 45, 1); }
+        .block-color-yellow { color: rgba(203, 148, 52, 1); fill: rgba(203, 148, 52, 1); }
+        .block-color-teal { color: rgba(80, 148, 110, 1); fill: rgba(80, 148, 110, 1); }
+        .block-color-blue { color: rgba(56, 125, 201, 1); fill: rgba(56, 125, 201, 1); }
+        .block-color-purple { color: rgba(154, 107, 180, 1); fill: rgba(154, 107, 180, 1); }
+        .block-color-pink { color: rgba(193, 76, 138, 1); fill: rgba(193, 76, 138, 1); }
+        .block-color-red { color: rgba(207, 81, 72, 1); fill: rgba(207, 81, 72, 1); }
+        .block-color-default_background { color: inherit; fill: inherit; }
+        .block-color-gray_background { background: rgba(240, 239, 237, 1); }
+        .block-color-brown_background { background: rgba(245, 237, 233, 1); }
+        .block-color-orange_background { background: rgba(251, 235, 222, 1); }
+        .block-color-yellow_background { background: rgba(249, 243, 220, 1); }
+        .block-color-teal_background { background: rgba(232, 241, 236, 1); }
+        .block-color-blue_background { background: rgba(229, 242, 252, 1); }
+        .block-color-purple_background { background: rgba(243, 235, 249, 1); }
+        .block-color-pink_background { background: rgba(250, 233, 241, 1); }
+        .block-color-red_background { background: rgba(252, 233, 231, 1); }
+        .select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+        .select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+        .select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+        .select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+        .select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+        .select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+        .select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+        .select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+        .select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+        .select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+        .checkbox {
+            display: inline-flex;
+            vertical-align: text-bottom;
+            width: 16;
+            height: 16;
+            background-size: 16px;
+            margin-left: 2px;
+            margin-right: 5px;
+        }
+        .checkbox-on {
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+        }
+        .checkbox-off {
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%2Fsvg%3E");
+        }
+        /* Simulator Styles */
+        .main-container {
+            display: flex;
+            justify-content: space-between;
+            height: 100%;
+        }
+        .section {
+            padding: 10px;
+            border: 1px solid #ccc;
+            background-color: white;
+            border-radius: 5px;
+            overflow-y: auto;
+        }
+        .left, .middle {
+            flex: 2;
+        }
+        .right {
+            flex: 1;
+        }
+        .title {
+            font-size: 18pt;
+            font-weight: bold;
+            color: #1976d2;
+            margin-bottom: 10px;
+        }
+        .group-box {
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        .horizontal-layout {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .horizontal-layout label {
+            margin-right: 10px;
+        }
+        .horizontal-layout input, .horizontal-layout select {
+            flex: 1;
+            margin-right: 10px;
+        }
+        button {
+            background-color: #42a5f5;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+        button:hover {
+            background-color: #1976d2;
+        }
+        button:active {
+            transform: scale(0.98);
+        }
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        textarea {
+            width: 100%;
+            height: 150px;
+            font-family: Consolas, monospace;
+            font-size: 10pt;
+            resize: vertical;
+        }
+        progress {
+            width: 100%;
+            height: 25px;
+            border: 2px solid #1976d2;
+            border-radius: 5px;
+        }
+        progress::-webkit-progress-bar {
+            background-color: white;
+        }
+        progress::-webkit-progress-value {
+            background-color: #42a5f5;
+        }
+        .list-widget {
+            height: 100px;
+            border: 1px solid #ddd;
+            overflow-y: scroll;
+            margin-bottom: 10px;
+        }
+        .list-item {
+            padding: 5px;
+            cursor: pointer;
+        }
+        .list-item.selected {
+            background-color: #e3f2fd;
+        }
+        .spin-box {
+            width: 80px;
+            text-align: right;
+        }
+        .highlight-demo {
+            border: 2px solid red !important;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+    </style>
+</head>
+<body>
+    <div id="upper-half">
+        <!-- Full Manual Content -->
+        <h1 class="page-title" dir="auto">BIA4 group5 document</h1><p class="page-description" dir="auto"></p>
+        <h1 id="2c6c8fe2-65c4-8031-982b-f81a3b6dfe3d" class=""><strong>BreastCAD-Pro Software User Manual </strong></h1>
+        <h2 id="2c6c8fe2-65c4-805b-91e1-d62a608a7b91" class=""><strong>1. Software Overview</strong></h2>
+        <h3 id="2c9c8fe2-65c4-8025-99ff-cd4bb946783b" class=""><strong>1.1 Purpose of Use</strong></h3>
+        <p id="2c9c8fe2-65c4-8055-8b4f-c0c9ef0361d1" class="">BreastCAD-Pro is a software that integrates multiple learning models to assist in image classification tasks. It assists pathologists in quickly and accurately identifying benign and malignant lesions in hematoxylin-eosin (H&amp;E) -stained breast cancer pathological sections through deep learning technology, and provides interpretable visual evidence (Grad_cam heat map) to support clinical decision-making.</p>
+        <h3 id="2c6c8fe2-65c4-80be-95fe-d2c78cd2264a" class=""><strong>1.2 Key Contributions</strong></h3>
+        <ul id="2c9c8fe2-65c4-802f-bad3-cd09850f0e49" class="bulleted-list"><li style="list-style-type:disc"><strong>Enhanced Diagnostic Efficiency:</strong> Automates the analysis of large-scale histopathological images, significantly alleviating the workload of pathologists.</li></ul>
+        <ul id="2c9c8fe2-65c4-804f-9c77-c8498e392cd4" class="bulleted-list"><li style="list-style-type:disc"><strong>Improved Diagnostic Consistency: </strong>Minimizes subjective inter-observer variability and provides objective, quantitative evaluation metrics.</li></ul>
+        <ul id="2c9c8fe2-65c4-8088-94c4-ccb0fb2d4a39" class="bulleted-list"><li style="list-style-type:disc"><strong>Visual Interpretability:</strong> Utilizes attention mechanisms to highlight lesion regions (e.g., via Grad-CAM), thereby enhancing diagnostic confidence and explainability.</li></ul>
+        <ul id="2c9c8fe2-65c4-8046-9cfc-d832d8b60a86" class="bulleted-list"><li style="list-style-type:disc"><strong>Research Enablement:</strong> Integrates multiple state-of-the-art (SOTA) models to facilitate streamlined algorithm benchmarking and optimization.</li></ul>
+        <ul id="2c9c8fe2-65c4-80a0-845e-f0310b1294bd" class="bulleted-list"><li style="list-style-type:disc"><strong>High Extensibility:</strong> Supports the registration and integration of custom models, ensuring the system evolves with the latest technological advancements.</li></ul>
+        <ul id="2c9c8fe2-65c4-80ad-975b-f948b121c3e9" class="bulleted-list"><li style="list-style-type:disc"><strong>Industrial-Grade Reliability:</strong> Employs robust process management and exception handling systems to maintain operational stability and system integrity.</li></ul>
+        <hr id="2c6c8fe2-65c4-8095-9fab-f549e7f5d178"/>
+        <h2 id="2c6c8fe2-65c4-80de-bd4b-f71506249cba" class=""><strong>2. Functional Features </strong></h2>
+        <h3 id="2c9c8fe2-65c4-80ce-a67b-e32738b4a0da" class="">2.1 Model Training System</h3>
+        <ul id="2c9c8fe2-65c4-80e3-9a88-f1a10f618027" class="bulleted-list"><li style="list-style-type:disc"><strong>Multi-Paradigm Support:</strong> Unifies <strong>Supervised Learning</strong>, <strong>Self-Supervised Learning</strong>, and Traditional Machine Learning within a single framework.</li></ul>
+        <ul id="2c9c8fe2-65c4-80f8-9123-e1173e876995" class="bulleted-list"><li style="list-style-type:disc"><strong>Extensive Model Zoo:</strong> Includes over 12 built-in mainstream machine learning architectures (e.g., EfficientNet, ResNet, XGBoost).</li></ul>
+        <ul id="2c9c8fe2-65c4-8038-a759-edf93b542a09" class="bulleted-list"><li style="list-style-type:disc"><strong>Automated Weight Management:</strong> Features automatic saving of the optimal model (&quot;best model&quot;) and supports checkpoint resumption for interrupted training sessions.</li></ul>
+        <ul id="2c9c8fe2-65c4-80cd-9fa2-f0e6aa2d15ef" class="bulleted-list"><li style="list-style-type:disc"><strong>Flexible Hyperparameter Configuration:</strong> Enables visual adjustment of critical parameters such as learning rate, batch size, and dropout rates.</li></ul>
+        <ul id="2c9c8fe2-65c4-80d1-8fe3-de4d5fdf6aef" class="bulleted-list"><li style="list-style-type:disc"><strong>Intelligent Data Standardization:</strong> Automatically calculates dataset statistics (mean and standard deviation) to optimize training convergence.</li></ul>
+        <h3 id="2c9c8fe2-65c4-800b-8e66-c351ae53114e" class="">2.2 Intelligent Inference Engine</h3>
+        <ul id="2c9c8fe2-65c4-80c0-9892-caea8f109b4e" class="bulleted-list"><li style="list-style-type:disc"><strong>Batch Processing Capability:</strong> Supports parallel analysis for both single images and entire directories/folders.</li></ul>
+        <ul id="2c9c8fe2-65c4-80a6-b447-d5bcb7bd0ca8" class="bulleted-list"><li style="list-style-type:disc"><strong>Multi-Model Ensemble:</strong> Allows simultaneous loading of multiple models for voting-based ensemble diagnosis to improve accuracy.</li></ul>
+        <ul id="2c9c8fe2-65c4-8063-b101-d614c1e1c45d" class="bulleted-list"><li style="list-style-type:disc"><strong>Adaptive Preprocessing:</strong> Automatically selects the optimal image transformation strategy based on the specific model architecture.</li></ul>
+        <ul id="2c9c8fe2-65c4-80b4-941f-fd5ddf569c41" class="bulleted-list"><li style="list-style-type:disc"><strong>GPU Acceleration:</strong> Supports mixed-precision training and inference to maximize computational efficiency.</li></ul>
+        <h3 id="2c9c8fe2-65c4-8006-b1d5-e23dbeac9cad" class="">2.3 Interpretability Analysis (Explainable AI)</h3>
+        <ul id="2c9c8fe2-65c4-807d-9436-e7943adfd7df" class="bulleted-list"><li style="list-style-type:disc"><strong>Grad-CAM Heatmaps:</strong> Precisely localizes the Regions of Interest (ROIs) focused on by the model during decision-making.</li></ul>
+        <ul id="2c9c8fe2-65c4-80f9-a7df-d1b0dbb705e2" class="bulleted-list"><li style="list-style-type:disc"><strong>Pseudo-Morphological Analysis:</strong> Automatically quantifies metrics such as nuclear density and nuclear size.</li></ul>
+        <ul id="2c9c8fe2-65c4-806b-bae7-cc26c8df72aa" class="bulleted-list"><li style="list-style-type:disc"><strong>Multi-Dimensional Visualization:</strong> Provides comparative views of raw images, heatmaps, and overlay plots for intuitive analysis.</li></ul>
+        <ul id="2c9c8fe2-65c4-8035-912a-c3364aea149e" class="bulleted-list"><li style="list-style-type:disc"><strong>Intelligent Target Layer Selection:</strong> Automatically identifies the optimal convolutional layer for feature visualization.</li></ul>
+        <h3 id="2c9c8fe2-65c4-805e-9f06-d8227c76f138" class="">2.4 Automated Report Generation</h3>
+        <ul id="2c9c8fe2-65c4-8013-aa19-ece636aa1784" class="bulleted-list"><li style="list-style-type:disc"><strong>Professional HTML Reporting:</strong> Generates comprehensive graphical and textual reports complying with academic and clinical standards.</li></ul>
+        <ul id="2c9c8fe2-65c4-8082-af39-e1d4eacb3eb9" class="bulleted-list"><li style="list-style-type:disc"><strong>Multi-Model Comparison:</strong> Details prediction results and confidence scores across different models.</li></ul>
+        <ul id="2c9c8fe2-65c4-8058-bad5-e501913f39b4" class="bulleted-list"><li style="list-style-type:disc"><strong>Key Information Extraction:</strong> Automatically calculates malignancy probabilities and nuclear morphological parameters.</li></ul>
+        <ul id="2c9c8fe2-65c4-8069-bf6b-cb327667071b" class="bulleted-list"><li style="list-style-type:disc"><strong>Permanent Archiving:</strong> Automatically saves reports and processed images to ensure full traceability of the diagnostic process.</li></ul>
+        <hr id="2c6c8fe2-65c4-8097-b6a0-fdc74c89c7c4"/>
+        <h2 id="2c7c8fe2-65c4-80d0-9478-d0d5a4d42911" class="">3. Quick Start</h2>
+        <h3 id="2c9c8fe2-65c4-80ff-8719-ffe96ab72977" class="">3.1 Installation of Dependencies</h3>
+        <ul id="2c9c8fe2-65c4-8055-b1e0-c50575850c35" class="bulleted-list"><li style="list-style-type:disc">We provide two distinct dependency configurations to accommodate different hardware setups</li></ul>
+        <ul id="2c9c8fe2-65c4-808b-a0d3-e865cfc8d543" class="bulleted-list"><li style="list-style-type:disc">For users utilizing <strong>CUDA</strong> or <strong>ROCM</strong> acceleration, please install:</li></ul>
+        <pre id="2c7c8fe2-65c4-80ce-9d8c-d3ee0b3aba51" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">pip install -r requirement.txt</code></pre>
+        <ul id="2c6c8fe2-65c4-8019-adf9-cbb5e5128d50" class="bulleted-list"><li style="list-style-type:disc">For users without hardware acceleration support, please install:</li></ul>
+        <pre id="2c7c8fe2-65c4-8007-ba9b-ccbc7fcc8d39" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">pip install -r cpu_requirement.txt</code></pre>
+        <h3 id="2c9c8fe2-65c4-8006-a658-da366c7b7338" class="">3.2 Launching the GUI</h3>
+        <ul id="2c9c8fe2-65c4-80e6-95d6-ceec4fbffb69" class="bulleted-list"><li style="list-style-type:disc">Execute the main Python script via an Integrated Development Environment (IDE) or the command line interface. This will initialize the PyQt5-based Graphical User Interface.</li></ul>
+        <ul id="2c7c8fe2-65c4-802c-89cc-ea1fe0afe1c3" class="bulleted-list"><li style="list-style-type:disc">Upon execution, the system will automatically initialize and generate the necessary directory structure.<br/><br/></li></ul>
+        <h2 id="2c7c8fe2-65c4-80bb-aef8-fd8eafaa4102" class=""><strong>4. Training Procedure</strong></h2>
+        <ul id="2c7c8fe2-65c4-80f6-acc3-db9d8beaa65e" class="toggle"><li><details open=""><summary>For users requiring <strong>Inference</strong> only</summary><p id="2c7c8fe2-65c4-806d-8b42-ea18f6d2d32e" class="">Please refer strictly to Section 5. This section is intended for users seeking to fine-tune model weights or utilize custom datasets and architectures.</p></details></li></ul>
+        <h3 id="2c7c8fe2-65c4-804b-b97f-d02a1a422c48" class="">4.1 Dataset Configuration</h3>
+        <ul id="2c7c8fe2-65c4-80eb-814e-cc9d678df3c5" class="bulleted-list"><li style="list-style-type:disc">Users can configure the dataset directory directly via the Graphical User Interface (GUI). The directory structure must adhere to specific formatting requirements.<button class="demo-btn" onclick="demonstrate('data-root-edit')">Demonstrate</button></li></ul>
+        <pre id="2c7c8fe2-65c4-8098-b1f3-d1c90d832c46" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">./data/BreaKHis_400X/ 
+├── train/ 
+│   ├── benign/ 
+│   └── malignant/ 
+└── test/     
+  	├── benign/     
+  	└── malignant/</code></pre>
+        <ul id="2c7c8fe2-65c4-806c-ab82-d9fdecdf70f6" class="bulleted-list"><li style="list-style-type:disc">We recommend creating a data folder within the current working directory and migrating the dataset there. While custom datasets are supported, they must be formatted to align with the system&#x27;s input specifications.</li></ul>
+        <h3 id="2c7c8fe2-65c4-807f-bd19-ed396ff75e59" class="">4.2 Parameter Settings</h3>
+        <ul id="2c7c8fe2-65c4-80ff-9d19-f1b92f37c7e3" class="bulleted-list"><li style="list-style-type:disc">First, configure the model. We provide three model interfaces: Supervised Learning, Self-Supervised Learning, and Traditional Machine Learning. Models utilizing the former two interfaces generally require GPU hardware acceleration; in the absence of such hardware, local training is not recommended.<button class="demo-btn" onclick="demonstrate('model-type-combo')">Demonstrate</button></li></ul>
+        <ul id="2c7c8fe2-65c4-805d-869a-c89aa19b2b50" class="bulleted-list"><li style="list-style-type:disc">Regarding parameters, specific configurations are encapsulated within the source code. GUI-related settings are located in /config.py, allowing for adjustments such as default dataset paths and image resizing dimensions. For deep learning, we provide four parameter interfaces: learning rate (lr), batch size, epoch, and dropout rate. Users can conveniently adjust the first three according to their desired progress and configuration. If manual input is not provided, training will proceed with default parameters. If uncertain, please utilize the default settings. Traditional machine learning models will be trained using their default internal parameters; manual inputs will not affect this process.<button class="demo-btn" onclick="demonstrate('lr-spin')">Demonstrate</button></li></ul>
+        <ul id="2c7c8fe2-65c4-8037-9514-d83a6d59c8ba" class="bulleted-list"><li style="list-style-type:disc">You may also utilize previously trained weights for checkpoint resumption; note that this is supported exclusively for deep learning weights.<button class="demo-btn" onclick="demonstrate('resume-edit')">Demonstrate</button></li></ul>
+        <h3 id="2c7c8fe2-65c4-80a5-82eb-d74032cb2883" class="">4.3 Initiating Training</h3>
+        <ul id="2c7c8fe2-65c4-80f6-84f3-ea86e69049e0" class="bulleted-list"><li style="list-style-type:disc">When ready, please click the &quot;Start Training&quot; button. If this is the initial execution, the process may require additional time as the tool must calculate the dataset&#x27;s mean and variance for normalization. These values will be stored in a JSON file within the dataset directory for automatic retrieval in subsequent runs.<button class="demo-btn" onclick="demonstrate('train-btn')">Demonstrate</button></li></ul>
+        <ul id="2c7c8fe2-65c4-8025-9f32-f9b559b0548f" class="bulleted-list"><li style="list-style-type:disc">The training log will output various model processes, providing information beneficial to the training workflow. Above the log, a progress bar automatically updates the current epoch&#x27;s status, displaying the current/total epoch count and estimated remaining time for reference. This allows for monitoring of the running status without requiring prolonged attendance at the workstation. The log is configured with a maximum limit of 150 lines; when exceeded, the earliest information will be deleted to prevent excessive memory consumption. Please review and save necessary content in a timely manner. To retain more content, adjustments can be made via the max_log_lines parameter in the configuration file.<button class="demo-btn" onclick="demonstrate('train-progress')">Demonstrate</button></li></ul>
+        <ul id="2c7c8fe2-65c4-8008-84ce-df0a22c1708e" class="bulleted-list"><li style="list-style-type:disc">During training, the validation accuracy on the test set is automatically evaluated at each epoch. Weights are saved according to two criteria: during a single training session, weights are saved every 10 epochs and at the final epoch; additionally, each model maintains a &quot;best&quot; weight file corresponding to the highest validation accuracy, distinguished by the prefix [BEST].</li></ul>
+        <ul id="2c7c8fe2-65c4-80b5-990d-c7bf3839d1c6" class="bulleted-list"><li style="list-style-type:disc">Once training is complete, the log will automatically display a notification and refresh the weight list on the right panel, clearly indicating this status.</li></ul>
+        <ul id="2c7c8fe2-65c4-8049-8466-ff953aaba8a7" class="bulleted-list"><li style="list-style-type:disc">To pause the process, click the &quot;Stop Training&quot; button to halt training without terminating the project. As this action does not forcibly exit the process immediately, a certain latency may occur.<button class="demo-btn" onclick="demonstrate('train-stop-btn')">Demonstrate</button></li></ul>
+        <h3 id="2c7c8fe2-65c4-80bf-a5cd-fc84b8c82315" class="">4.4 Integrating Custom Models</h3>
+        <ul id="2c7c8fe2-65c4-80ad-ba37-f5a5b705df20" class="bulleted-list"><li style="list-style-type:disc">We provide an extensible interface for users wishing to integrate their own models.</li></ul>
+        <ul id="2c7c8fe2-65c4-802a-9b12-f8e53c748951" class="bulleted-list"><li style="list-style-type:disc">You must align your model&#x27;s input and output ports and register it within /models/registry. Note that for traditional machine learning, if features are manually extracted, please prefix the model name with handcrafted_ for correct identification. This distinction is necessary as some models utilize features extracted via neural networks, and this prefix ensures proper differentiation.</li></ul>
+        <h2 id="2c7c8fe2-65c4-80e7-9669-fa8dccd83bb8" class="">5. Inference Procedure</h2>
+        <h3 id="2c7c8fe2-65c4-8086-aaf8-d16f3445ce20" class="">5.1 Weight Selection</h3>
+        <ul id="2c7c8fe2-65c4-801c-8245-e020f1c53f15" class="bulleted-list"><li style="list-style-type:disc">The weight list is automatically populated from the checkpoints directory in the working path. <button class="demo-btn" onclick="demonstrate('weight-list')">Demonstrate</button> We provide a set of pre-trained, well-performing models that can be directly used for inference without additional training. Users who do not wish to retrain models can simply select a weight file from the list and proceed with prediction. Each entry in the list clearly indicates whether it is marked as [BEST], along with the corresponding model architecture and validation accuracy for reference. More detailed information about the selected weights is displayed in the right-hand weight information panel.</li></ul>
+        <ul id="2c7c8fe2-65c4-8035-bdbb-ebf1d1c02144" class="toggle"><li><details open=""><summary>Is the display space insufficient?</summary><p id="2c7c8fe2-65c4-8095-b016-cdd34290551f" class="">The widths of the &quot;Training,&quot; &quot;Inference,&quot; and &quot;Weight Information&quot; panels are adjustable via dragging. Users are encouraged to dynamically configure the layout to optimize visibility.</p></details></li></ul>
+        <ul id="2c7c8fe2-65c4-80fa-b14a-ff096bfb3128" class="bulleted-list"><li style="list-style-type:disc">Users may perform multi-selection by holding the Ctrl key. In this scenario, the system will sequentially instantiate models based on the selection order to perform inference. To prevent memory exhaustion, models are immediately deallocated post-inference. Information regarding multiple weights will be displayed sequentially in the right-hand panel.</li></ul>
+        <ul id="2c7c8fe2-65c4-80f1-b06c-cf451ba9078d" class="bulleted-list"><li style="list-style-type:disc">If newly added weights do not appear, please click &quot;Refresh Weight List&quot; to reload the directory contents.<button class="demo-btn" onclick="demonstrate('refresh-weights')">Demonstrate</button></li></ul>
+        <h3 id="2c7c8fe2-65c4-8022-8f34-d9b89165ab2b" class="">5.2 Sample and Parameter Selection</h3>
+        <ul id="2c7c8fe2-65c4-80c3-a4c9-cfd0cc0ed804" class="bulleted-list"><li style="list-style-type:disc">We provide two modes for sample selection: Single Image and Single Folder, accommodating diverse requirements. The system will identify valid .jpg files within the target path and upload them to a temporary directory.<button class="demo-btn" onclick="demonstrate('input-path-edit')">Demonstrate</button></li></ul>
+        <ul id="2c7c8fe2-65c4-807c-8ffe-ddcaf5bb7bcb" class="bulleted-list"><li style="list-style-type:disc">The percentile parameter serves as the attention threshold for filtering nuclei. The system utilizes Grad-CAM attention maps to screen for anomalous nuclei within Regions of Interest (ROIs), providing a reference for downstream diagnostic analysis.<button class="demo-btn" onclick="demonstrate('percentile-spin')">Demonstrate</button></li></ul>
+        <h3 id="2c7c8fe2-65c4-8095-972a-e76b428c1364" class="">5.3 Initiating Inference and Report Retrieval</h3>
+        <ul id="2c7c8fe2-65c4-8043-9892-dc0a0da193e7" class="bulleted-list"><li style="list-style-type:disc">Once weights, samples, and thresholds are configured, click &quot;Start Inference&quot;. The system will automatically load weights, instantiate the model, analyze the samples, and output results. To terminate the process, click &quot;Stop Inference&quot;.<button class="demo-btn" onclick="demonstrate('infer-btn')">Demonstrate</button></li></ul>
+        <ul id="2c7c8fe2-65c4-802c-bed6-f793a14befea" class="bulleted-list"><li style="list-style-type:disc">Results for each sample are generated as an HTML file within the html_report directory, containing the following components:</li></ul>
+        <ol type="1" id="2c7c8fe2-65c4-80a9-b945-e97d5ef9f16e" class="numbered-list" start="1"><li>Aggregated Malignancy Probability: A synthesis of predictions from all active weights, calculated as the arithmetic mean of individual probability scores.</li></ol>
+        <ol type="1" id="2c7c8fe2-65c4-809c-a6e9-ebab71dd285f" class="numbered-list" start="2"><li>Grad-CAM Heatmap Visualization: Displays gradient-based attention regions to support review and diagnosis. Note: Deep learning models generate functional heatmaps, whereas the exclusive use of traditional machine learning models results in a uniform blue display.</li></ol>
+        <ol type="1" id="2c7c8fe2-65c4-80fb-a30c-d4deb75ad19f" class="numbered-list" start="3"><li>Model-Specific Metrics: Detailed validation accuracy and prediction probabilities for the specific sample from each loaded weight, facilitating granular analysis.</li></ol>
+        <ol type="1" id="2c7c8fe2-65c4-80b1-814b-e90ae12a8177" class="numbered-list" start="4"><li>Grad-CAM-Based Pseudo-Nuclear Segmentation Analysis: Highlights abnormally large nuclei and associated metrics, providing direct diagnostic evidence of problematic regions for clinicians or analysts. Note: In scenarios using exclusively traditional machine learning, these metrics will default to zero.</li></ol>
+        <hr id="2c6c8fe2-65c4-8097-b6a0-fdc74c89c7c4"/>
+        <h2 id="2c7c8fe2-65c4-8061-9c16-c9331aa5ab26" class="">6. Q&A</h2>
+        <p id="2c7c8fe2-65c4-806c-8c3d-e6217eff5ef6" class="">
+</p>
+        <h3 id="2c7c8fe2-65c4-8061-9c16-c9331aa5ab26-qa1" class="">Q1: When I did the deduction, it showed, Warning: No models were successfully processed. No report was generated, and no report appeared.</h3>
+        <p class="">A1: You need to first choose dataset root then use the deduction function.</p>
+        <h3 id="2c7c8fe2-65c4-8061-9c16-c9331aa5ab26-qa2" class="">Q2: Why didn't my report include a CAM visualization?</h3>
+        <p class="">A2: Grad-CAM requires a differentiable neural network to compute gradients. If your report was generated using non-deep-learning models (e.g. Random Forest, SVM, XGBoost saved as .pkl files), gradient-based visualizations are not applicable, so CAM is not shown.</p>
+        <h3 id="2c7c8fe2-65c4-8061-9c16-c9331aa5ab26-qa3" class="">Q3: Why does changing hyperparameters not change the behavior of some ML models?</h3>
+        <p class="">A3: For some classical machine learning models in this system, key hyperparameters are fixed during training to ensure stability and fair comparison across experiments.</p>
+        
+        <h2 id="2c7c8fe2-65c4-8061-9c16-c9331aa5ab26-new" class="">7. List of Currently Supported Models</h2>
+        <p id="2c7c8fe2-65c4-806c-8c3d-e6217eff5ef6-new" class="">
+</p>
+        <table id="2c7c8fe2-65c4-8048-b4c5-c20e4e15995f" class="simple-table"><thead class="simple-table-header"><tr id="2c7c8fe2-65c4-8010-b6e7-fd06c7c85b97"><th id="cBpr" class="block-color-default_background simple-table-header">model</th><th id="h&lt;;:" class="block-color-gray_background simple-table-header">contribution</th></tr></thead><tbody><tr id="2c7c8fe2-65c4-8055-943e-f4d16743968f"><td id="cBpr" class="block-color-default_background"><strong>ResNet50</strong></td><td id="h&lt;;:" class="block-color-gray_background">Fang Ruihan</td></tr><tr id="2c7c8fe2-65c4-80d1-a519-d634225adda3"><td id="cBpr" class="block-color-default_background"><strong>ViT-Base16</strong></td><td id="h&lt;;:" class="block-color-gray_background">Shi Zhongyu</td></tr><tr id="2c7c8fe2-65c4-808c-8640-ca361e10dba9"><td id="cBpr" class="block-color-default_background"><strong>EfficientNet-B0</strong></td><td id="h&lt;;:" class="block-color-gray_background">Chen Ruihan</td></tr><tr id="2c7c8fe2-65c4-8037-9481-d1f95a4c4c8c"><td id="cBpr" class="block-color-default_background"><strong>InceptionV3</strong></td><td id="h&lt;;:" class="block-color-gray_background">Zhang Linfen</td></tr><tr id="2c7c8fe2-65c4-8047-a64e-ec960c0c14cc"><td id="cBpr" class="block-color-default_background"><strong>UNet</strong></td><td id="h&lt;;:" class="block-color-gray_background">Fang Ruihan</td></tr><tr id="2c7c8fe2-65c4-80c9-8cc3-f3e8fbe1877d"><td id="cBpr" class="block-color-default_background"><strong>VGG16</strong></td><td id="h&lt;;:" class="block-color-gray_background">Shi Zhongyu</td></tr><tr id="2c7c8fe2-65c4-8010-9abb-d6173fcbedaf"><td id="cBpr" class="block-color-default_background"><strong>Resnet34</strong></td><td id="h&lt;;:" class="block-color-gray_background">Zhang Linfen</td></tr><tr id="2c7c8fe2-65c4-8097-993a-ee2afe2e3429"><td id="cBpr" class="block-color-default_background"><strong>small_cnn</strong></td><td id="h&lt;;:" class="block-color-gray_background">Chen Ruihan</td></tr><tr id="2c7c8fe2-65c4-8095-8246-fb5613fdb1d8"><td id="cBpr" class="block-color-default_background"><strong>Triplet-Resnet18</strong></td><td id="h&lt;;:" class="block-color-gray_background">Fang Ruihan</td></tr><tr id="2c7c8fe2-65c4-8089-b229-d144ebb69081"><td id="cBpr" class="block-color-default_background"><strong>Efficientnet-b0+xgboost</strong></td><td id="h&lt;;:" class="block-color-gray_background">Qiu Zhichen</td></tr><tr id="2c7c8fe2-65c4-800c-8e2c-c7bfd4c03c4f"><td id="cBpr" class="block-color-default_background"><strong>densenet201+catboost</strong></td><td id="h&lt;;:" class="block-color-gray_background">Zhu Taoyu</td></tr><tr id="2c7c8fe2-65c4-80d3-911e-d9b222d326a4"><td id="cBpr" class="block-color-default_background"><strong>voting_ensemble</strong></td><td id="h&lt;;:" class="block-color-gray_background">Zhu Taoyu</td></tr><tr id="2c7c8fe2-65c4-808c-a41e-f900f34175a9"><td id="cBpr" class="block-color-default_background"><strong>Random Forest</strong></td><td id="h&lt;;:" class="block-color-gray_background">Wu Di</td></tr><tr id="2c7c8fe2-65c4-80b6-8387-f5aaf289d2ae"><td id="cBpr" class="block-color-default_background"><strong>SVM</strong></td><td id="h&lt;;:" class="block-color-gray_background">Wu Di</td></tr></tbody></table>
+    </div>
+    <div id="lower-half">
+        <!-- Simulator Content -->
+        <div class="main-container">
+            <!-- 左侧：Training Console -->
+            <div class="section left">
+                <div class="title">Training Console</div>
+                <div class="horizontal-layout">
+                    <label>Dataset root:</label>
+                    <input type="text" id="data-root-edit" placeholder="./data/BreaKHis_400X">
+                    <button onclick="simulateBrowse('data-root-edit')">Browse</button>
+                </div>
+                <div class="horizontal-layout">
+                    <label>Model Type:</label>
+                    <select id="model-type-combo">
+                        <option>supervised</option>
+                        <option>self-supervised</option>
+                        <option>ml</option>
+                    </select>
+                    <label>Model Name:</label>
+                    <select id="model-name-combo">
+                        <option>resnet18</option>
+                        <option>resnet50</option>
+                        <option>densenet121</option>
+                    </select>
+                </div>
+                <div class="group-box">
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+                        <label>Learning Rate:</label>
+                        <input type="number" class="spin-box" id="lr-spin" min="0.00000001" max="1" step="0.00001" value="0.00003">
+                        <label>Batch Size:</label>
+                        <input type="number" class="spin-box" id="bs-spin" min="1" max="128" value="16">
+                        <label>Epoch:</label>
+                        <input type="number" class="spin-box" id="epoch-spin" min="1" max="2000" value="50">
+                        <label>Dropout:</label>
+                        <input type="number" class="spin-box" id="dropout-spin" min="0" max="0.9" step="0.05" value="0.0">
+                    </div>
+                </div>
+                <div class="horizontal-layout">
+                    <input type="text" id="resume-edit" placeholder="Optional: select a .pth checkpoint to resume training">
+                    <button onclick="simulateBrowse('resume-edit')">Select checkpoint</button>
+                </div>
+                <div class="horizontal-layout">
+                    <button id="train-btn" onclick="startTraining()">Start Training</button>
+                    <button id="train-stop-btn" disabled onclick="stopTraining()">Stop Training</button>
+                </div>
+                <progress id="train-progress" value="0" max="100"></progress>
+                <div id="train-progress-text">Ready | Click to begin training</div>
+                <div class="group-box">
+                    <textarea id="train-log" readonly></textarea>
+                </div>
+            </div>
+
+            <!-- 中间：Inference and Visualization -->
+            <div class="section middle">
+                <div class="title">Inference and Visualization</div>
+                <div class="group-box">
+                    <div>Trained weights (multiple selections allowed)</div>
+                    <div class="list-widget" id="weight-list"></div>
+                    <div class="horizontal-layout">
+                        <button id="refresh-weights" onclick="refreshWeights()">Refresh Weight List</button>
+                    </div>
+                </div>
+                <div class="horizontal-layout">
+                    <label>Inputting Path:</label>
+                    <input type="text" id="input-path-edit">
+                    <button onclick="simulateBrowse('input-path-edit', true)">Select a single image</button>
+                    <button onclick="simulateBrowse('input-path-edit', false)">Select Folder</button>
+                </div>
+                <div class="horizontal-layout">
+                    <label>Nuclear Analysis Threshold (percentile):</label>
+                    <input type="number" class="spin-box" id="percentile-spin" min="80" max="99.9" step="0.5" value="95.0">
+                </div>
+                <div class="horizontal-layout">
+                    <button id="infer-btn" onclick="startInference()">Starting deduction</button>
+                    <button id="infer-stop-btn" disabled onclick="stopInference()">Ending deduction</button>
+                </div>
+                <div class="group-box">
+                    <textarea id="infer-log" readonly></textarea>
+                </div>
+            </div>
+
+            <!-- 右侧：Weights Information -->
+            <div class="section right">
+                <div class="title">Weights Information</div>
+                <div class="group-box">
+                    <textarea id="weight-info-text" readonly placeholder="Select weight to view details"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Demonstrate Function
+        function demonstrate(elementId) {
+            // Remove previous highlights
+            const allElements = document.querySelectorAll('.highlight-demo');
+            allElements.forEach(el => el.classList.remove('highlight-demo'));
+
+            // Highlight the target element
+            const target = document.getElementById(elementId);
+            if (target) {
+                target.classList.add('highlight-demo');
+                target.scrollIntoView({ behavior: 'smooth' });
+
+                // Simulate click if it's a button
+                if (target.tagName === 'BUTTON') {
+                    target.click();
+                }
+
+                // Remove highlight after 3 seconds
+                setTimeout(() => {
+                    target.classList.remove('highlight-demo');
+                }, 3000);
+            }
+        }
+
+        // Simulator Script
+        let weights = [];
+        let selectedWeights = [];
+
+        function appendLog(textareaId, msg) {
+            const log = document.getElementById(textareaId);
+            log.value += msg + '\n';
+            log.scrollTop = log.scrollHeight;
+        }
+
+        function simulateBrowse(inputId, isFile = true) {
+            const input = document.getElementById(inputId);
+            input.value = isFile ? '/path/to/simulated/image.jpg' : '/path/to/simulated/folder';
+            appendLog('infer-log', 'Browsed and selected: ' + input.value);
+        }
+
+        function refreshWeights() {
+            const list = document.getElementById('weight-list');
+            list.innerHTML = '';
+            weights = ['resnet18_epoch50.pth', '[BEST]densenet.pth', 'ml_handcrafted_svm.pkl'];
+            weights.forEach((w, i) => {
+                const div = document.createElement('div');
+                div.className = 'list-item';
+                div.textContent = w;
+                div.onclick = () => toggleSelect(div, i);
+                list.appendChild(div);
+            });
+            appendLog('infer-log', '✅ Weight list has been refreshed. Total loaded: ' + weights.length);
+        }
+
+        function toggleSelect(item, index) {
+            item.classList.toggle('selected');
+            if (item.classList.contains('selected')) {
+                selectedWeights.push(weights[index]);
+            } else {
+                selectedWeights = selectedWeights.filter(w => w !== weights[index]);
+            }
+            showWeightInfo();
+        }
+
+        function showWeightInfo() {
+            const info = document.getElementById('weight-info-text');
+            if (selectedWeights.length === 0) {
+                info.value = 'No weights selected';
+                return;
+            }
+            let text = '';
+            selectedWeights.forEach((w, i) => {
+                text += `=== Weight ${i+1}/${selectedWeights.length} ===\n`;
+                text += `Display Name: ${w}\n`;
+                text += `File path: ${w}\n`;
+                text += `Model Type: supervised\n`;
+                text += `Model Name: ${w.split('_')[0]}\n\n`;
+            });
+            info.value = text;
+        }
+
+        function startTraining() {
+            const btn = document.getElementById('train-btn');
+            const stopBtn = document.getElementById('train-stop-btn');
+            btn.disabled = true;
+            stopBtn.disabled = false;
+            appendLog('train-log', 'Starting Training → supervised/resnet18');
+            simulateProgress();
+        }
+
+        function stopTraining() {
+            const btn = document.getElementById('train-btn');
+            const stopBtn = document.getElementById('train-stop-btn');
+            btn.disabled = false;
+            stopBtn.disabled = true;
+            appendLog('train-log', 'Training stopped by user');
+            document.getElementById('train-progress').value = 0;
+            document.getElementById('train-progress-text').textContent = '⏹️ Has been discontinued';
+        }
+
+        function simulateProgress() {
+            const progress = document.getElementById('train-progress');
+            const text = document.getElementById('train-progress-text');
+            let value = 0;
+            const interval = setInterval(() => {
+                value += 10;
+                progress.value = value;
+                text.textContent = `${value}/100 | ${value}% | Training...`;
+                if (value >= 100) {
+                    clearInterval(interval);
+                    text.textContent = '✅ Training completed';
+                    document.getElementById('train-btn').disabled = false;
+                    document.getElementById('train-stop-btn').disabled = true;
+                }
+            }, 500);
+        }
+
+        function startInference() {
+            if (selectedWeights.length === 0) {
+                appendLog('infer-log', '❌ Please select at least one weight');
+                return;
+            }
+            const btn = document.getElementById('infer-btn');
+            const stopBtn = document.getElementById('infer-stop-btn');
+            btn.disabled = true;
+            stopBtn.disabled = false;
+            appendLog('infer-log', 'Starting inference with selected weights');
+        }
+
+        function stopInference() {
+            const btn = document.getElementById('infer-btn');
+            const stopBtn = document.getElementById('infer-stop-btn');
+            btn.disabled = false;
+            stopBtn.disabled = true;
+            appendLog('infer-log', 'Inference stopped by user');
+        }
+
+        // 初始化
+        refreshWeights();
+    </script>
+</body>
+</html>

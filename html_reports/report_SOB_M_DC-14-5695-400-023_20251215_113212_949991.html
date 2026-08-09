@@ -1,0 +1,342 @@
+
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>BreastCAD-Pro Pathology Analysis Report</title>
+            <style>
+                * {
+                    margin: 0;
+                    padding: 0;
+                    box-sizing: border-box;
+                }
+
+                body {
+                    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+                    background: linear-gradient(135deg, #f5f7fa 0%, #e4e7f1 100%);
+                    color: #2c3e50;
+                    line-height: 1.6;
+                    padding: 30px;
+                }
+
+                .container {
+                    max-width: 1400px;
+                    margin: 0 auto;
+                    background: white;
+                    border-radius: 12px;
+                    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+                    overflow: hidden;
+                }
+
+                .header {
+                    background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
+                    color: white;
+                    padding: 40px 50px;
+                    text-align: center;
+                    border-bottom: 4px solid #ff9800;
+                }
+
+                .header h1 {
+                    font-size: 32px;
+                    font-weight: 600;
+                    margin-bottom: 10px;
+                    letter-spacing: 0.5px;
+                }
+
+                .header .subtitle {
+                    font-size: 16px;
+                    opacity: 0.9;
+                    font-weight: 300;
+                }
+
+                .content {
+                    padding: 40px 50px;
+                }
+
+                .section {
+                    margin-bottom: 40px;
+                    padding: 25px;
+                    background: #f8fbff;
+                    border-left: 5px solid #1976d2;
+                    border-radius: 8px;
+                }
+
+                .section h2 {
+                    color: #1976d2;
+                    font-size: 22px;
+                    margin-bottom: 20px;
+                    padding-bottom: 10px;
+                    border-bottom: 2px solid #e3f2fd;
+                }
+
+                .visualization-box {
+                    background: white;
+                    border: 2px solid #e3f2fd;
+                    border-radius: 10px;
+                    padding: 30px;
+                    margin: 20px 0;
+                    box-shadow: 0 4px 15px rgba(25, 118, 210, 0.1);
+                }
+
+                .visualization-box h3 {
+                    color: #1976d2;
+                    font-size: 20px;
+                    text-align: center;
+                    margin-bottom: 25px;
+                    font-weight: 600;
+                }
+
+                .image-grid {
+                    display: flex;
+                    justify-content: space-between;
+                    gap: 20px;
+                    flex-wrap: wrap;
+                }
+
+                .image-item {
+                    flex: 1;
+                    min-width: 300px;
+                    text-align: center;
+                }
+
+                .image-item h4 {
+                    color: #2c3e50;
+                    font-size: 16px;
+                    margin-bottom: 10px;
+                    font-weight: 600;
+                }
+
+                .image-item p {
+                    font-size: 13px;
+                    color: #7f8c8d;
+                    margin-bottom: 15px;
+                    min-height: 40px;
+                }
+
+                .image-item img {
+                    width: 100%;
+                    height: 320px;
+                    object-fit: contain;
+                    border: 1px solid #e0e0e0;
+                    border-radius: 5px;
+                    padding: 10px;
+                    background: white;
+                    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+                }
+
+                .cam-na {
+                    text-align: center;
+                    padding: 40px;
+                    color: #777;
+                    background: #fbfcff;
+                    border: 1px dashed #cfd8dc;
+                    border-radius: 10px;
+                }
+
+                .cam-na h4 {
+                    font-size: 18px;
+                    color: #455a64;
+                    margin-bottom: 10px;
+                }
+
+                .diagnosis-card {
+                    background: white;
+                    padding: 25px;
+                    border-radius: 8px;
+                    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+                    margin-bottom: 20px;
+                }
+
+                .diagnosis-main {
+                    font-size: 24px;
+                    font-weight: 700;
+                    padding: 15px;
+                    border-radius: 6px;
+                    text-align: center;
+                    margin-bottom: 15px;
+                }
+
+                .pred-benign {
+                    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+                    color: #2e7d32;
+                    border: 1px solid #a5d6a7;
+                }
+
+                .pred-malignant {
+                    background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+                    color: #c62828;
+                    border: 1px solid #ef9a9a;
+                }
+
+                .model-table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    background: white;
+                    border-radius: 8px;
+                    overflow: hidden;
+                    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+                }
+
+                .model-table th {
+                    background: #1976d2;
+                    color: white;
+                    padding: 15px;
+                    text-align: center;
+                    font-weight: 600;
+                }
+
+                .model-table td {
+                    padding: 12px 15px;
+                    text-align: center;
+                    border-bottom: 1px solid #ecf0f1;
+                }
+
+                .model-table tr:hover {
+                    background: #f5f7fa;
+                }
+
+                .nuclear-analysis {
+                    background: #f8f9fa;
+                    padding: 20px;
+                    border-radius: 6px;
+                    border: 1px solid #e9ecef;
+                }
+
+                .nuclear-analysis ul {
+                    list-style-type: none;
+                    padding-left: 0;
+                }
+
+                .nuclear-analysis li {
+                    padding: 8px 0;
+                    border-bottom: 1px solid #e9ecef;
+                }
+
+                .nuclear-analysis li:last-child {
+                    border-bottom: none;
+                }
+
+                .nuclear-analysis li b {
+                    color: #1976d2;
+                    font-weight: 600;
+                }
+
+                .footer {
+                    text-align: center;
+                    padding: 20px;
+                    font-size: 12px;
+                    color: #95a5a6;
+                    background: #f8f9fa;
+                    border-top: 1px solid #e9ecef;
+                }
+
+                @media (max-width: 768px) {
+                    .image-grid {
+                        flex-direction: column;
+                    }
+
+                    .image-item {
+                        min-width: 100%;
+                    }
+
+                    .content {
+                        padding: 20px;
+                    }
+                }
+            </style>
+        </head>
+        <body>
+            <div class="container">
+                <div class="header">
+                    <h1>BreastCAD-Pro Breast Pathology AI Analysis Report</h1>
+                    <div class="subtitle">
+                        Generated at: 2025-12-15 11:32:12 |
+                        Input image: SOB_M_DC-14-5695-400-023.png
+                    </div>
+                </div>
+
+                <div class="content">
+                    <div class="section">
+                        <h2> Ensemble Diagnosis</h2>
+                        <div class="diagnosis-card">
+                            <div class="diagnosis-main pred-malignant">
+                                Final prediction: Malignant
+                            </div>
+                            <p style="text-align: center; font-size: 18px;">
+                                <strong>Malignancy probability: 99.99%</strong> |
+                                Benign probability: 0.01%
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h2> Visualization</h2>
+                        <div class="visualization-box">
+                            <h3>Model Attention Visualization (Image size: 224×224)</h3>
+        
+                            <div class="image-grid">
+                                <div class="image-item">
+                                    <h4>Original Histopathology Image</h4>
+                                    <p>Input H&amp;E-stained histopathology image<br>(standardized for analysis)</p>
+                                    <img src="orig_SOB_M_DC-14-5695-400-023_20251215_113212_949991.png" alt="Original image">
+                                </div>
+                                <div class="image-item">
+                                    <h4>Grad-CAM Heatmap</h4>
+                                    <p>Regions contributing most to the model decision<br>(red = high activation, blue = low activation)</p>
+                                    <img src="cam_SOB_M_DC-14-5695-400-023_20251215_113212_949991.png" alt="Grad-CAM heatmap">
+                                </div>
+                                <div class="image-item">
+                                    <h4>Overlay</h4>
+                                    <p>Overlay of original image and heatmap<br>(opacity: 60% original + 40% CAM)</p>
+                                    <img src="overlay_SOB_M_DC-14-5695-400-023_20251215_113212_949991.png" alt="Overlay image">
+                                </div>
+                            </div>
+            
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h2> Per-model Predictions</h2>
+                        <table class="model-table">
+                            <thead>
+                                <tr>
+                                    <th>Model Type/Name</th>
+                                    <th>Validation Accuracy</th>
+                                    <th>Prediction</th>
+                                    <th>Malignancy Probability</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>supervised/effnet_b0</td>
+                                    <td>0.9688</td>
+                                    <td class="pred-malignant" style="font-weight:600;">Malignant</td>
+                                    <td>99.99%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="section">
+                        <h2> Nuclear Morphology Analysis</h2>
+                        <div class="nuclear-analysis">
+                            <ul>
+                                <li><b>nucleus_count:</b> 2</li>
+                                <li><b>nucleus_density_per_million_pixels:</b> 39.86</li>
+                                <li><b>mean_nucleus_area_pixels:</b> 1254.5</li>
+                                <li><b>large_nucleus_ratio_percent:</b> 100.0</li>
+                                <li><b>analysis_threshold_percentile:</b> 95.0</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer">
+                    <p>This report is automatically generated by BreastCAD-Pro and is intended for research use only.
+                       It does not replace professional medical diagnosis.</p>
+                    <p>Powered by: PyTorch + pytorch-grad-cam | Generated at: 2025-12-15 11:32:12</p>
+                </div>
+            </div>
+        </body>
+        </html>
